@@ -663,7 +663,7 @@ export const toolsKo: Record<string, ToolKo> = {
 	},
 	'dday-calc': {
 		name: 'D-day 날짜 계산기',
-		title: 'D-day 계산기 - 디데이·100일·날짜 사이 일수 계산',
+		title: 'D-day 날짜 계산기 - 디데이·100일·날짜 사이 일수 계산',
 		description:
 			'두 날짜 사이 일수, N일 뒤 날짜, 100일·1000일 기념일을 계산합니다',
 		keywords: [

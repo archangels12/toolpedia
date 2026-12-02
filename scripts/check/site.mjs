@@ -216,7 +216,8 @@ for (const url of urls) {
 		if (!desktop.tool || desktop.toolEmpty)
 			fail(url, '도구 화면이 비어 있음');
 		if (!desktop.guide) fail(url, '사용법·설명이 없음');
-		if (name && desktop.barTitle !== name)
+		// 검색 제목은 도구 이름으로 시작해야 한다 (뒤에 연도·보조 키워드가 붙을 수 있음)
+		if (name && !name.startsWith(desktop.barTitle))
 			fail(
 				url,
 				`화면 제목이 다름: ${desktop.barTitle} ≠ ${name}`,
