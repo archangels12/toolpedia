@@ -1,9 +1,10 @@
 import { pageTitle } from 'ember-page-title';
 import { guides } from 'delphitools-v2/lib/guides';
+import { GUIDES_TITLE } from 'delphitools-v2/lib/page-titles';
 
 // 가이드 목록
 <template>
-	{{pageTitle "가이드"}}
+	{{pageTitle GUIDES_TITLE}}
 
 	<article class="tp-doc">
 		<h1>가이드</h1>

@@ -37,6 +37,8 @@ export type IconName = string;
 export interface Tool {
 	id: string;
 	name: string;
+	/** 검색결과 제목 ("| 툴피디아" 앞). 없으면 "이름 - 무료 온라인 도구" */
+	title?: string;
 	description: string;
 	icon: IconName;
 	href: string;

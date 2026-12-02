@@ -46,6 +46,8 @@ const dist = process.argv[2] ?? join(root, 'dist');
 const { allTools, toolCategories } = await import('../app/lib/tools.ts');
 const { categoryPages } = await import('../app/lib/category-pages.ts');
 const { guides } = await import('../app/lib/guides.ts');
+const { HOME_TITLE, GUIDES_TITLE, EDITOR_TITLE, ERRATA_TITLE, toolTitle } =
+	await import('../app/lib/page-titles.ts');
 
 const toolRoutes = allTools.filter(
 	(t) => !t.external && t.href.startsWith('/tools/'),
@@ -201,7 +203,7 @@ const suiteDescription = (id) =>
 const routes = [
 	{
 		url: '/',
-		title: `${SITE} — 세상의 모든 도구 | 무료 온라인 도구 모음`,
+		title: HOME_TITLE,
 		description:
 			'연봉 실수령액·퇴직금·만 나이 계산기부터 이미지 용량 줄이기, PDF 합치기, QR코드 만들기까지. 가입·설치 없이 쓰는 무료 온라인 도구 모음. 파일은 내 기기 밖으로 나가지 않아요.',
 		image: '/og.png',
@@ -217,7 +219,7 @@ const routes = [
 	},
 	...toolRoutes.map((t) => ({
 		url: `/tools/${t.id}`,
-		title: `${t.name} - 무료 온라인 도구 | ${SITE}`,
+		title: `${toolTitle(t)} | ${SITE}`,
 		description: `${t.description}. 가입·설치 없이 브라우저에서 바로, 무료로 쓸 수 있어요.`,
 		image: `/tools/${t.id}/og.png`,
 		imageAlt: `${t.name} — ${SITE}`,
@@ -237,7 +239,7 @@ const routes = [
 	})),
 	{
 		url: '/editor',
-		title: `이미지 편집기 - 무료 온라인 도구 | ${SITE}`,
+		title: `${EDITOR_TITLE} | ${SITE}`,
 		description: suiteDescription('substrata'),
 		image: '/editor/og.png',
 		imageAlt: `이미지 편집기 — ${SITE}`,
@@ -246,7 +248,7 @@ const routes = [
 	},
 	{
 		url: '/errata',
-		title: `PDF 편집기 - 무료 온라인 도구 | ${SITE}`,
+		title: `${ERRATA_TITLE} | ${SITE}`,
 		description: suiteDescription('errata'),
 		image: '/errata/og.png',
 		imageAlt: `PDF 편집기 — ${SITE}`,
@@ -255,7 +257,7 @@ const routes = [
 	},
 	{
 		url: '/guides',
-		title: `가이드 - 사진·파일·글자수 문제 해결 방법 | ${SITE}`,
+		title: `${GUIDES_TITLE} | ${SITE}`,
 		description:
 			'사진 용량 줄이기, HEIC를 JPG로 바꾸기, 자기소개서 글자수 맞추기처럼 자주 막히는 일을 해결하는 순서를 정리한 툴피디아 가이드.',
 		image: '/guides/og.png',

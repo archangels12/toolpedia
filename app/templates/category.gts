@@ -6,7 +6,7 @@ import type { CategoryModel } from 'delphitools-v2/routes/category';
 // 카테고리 모음 페이지: 소개 글 + 홈과 같은 도구 카드 목록
 export default RouteTemplate<{ Args: { model: CategoryModel } }>(
 	<template>
-		{{pageTitle @model.page.heading}}
+		{{pageTitle @model.page.title}}
 
 		<div class="tp-category">
 			<header class="tp-doc tp-category-head">
