@@ -69,7 +69,7 @@ export default class AudioExtractor extends Component {
 	/** undefined pending; null silent. */
 	@tracked probe: AudioProbe | null | undefined = undefined;
 	@tracked support: Record<AudioTarget, boolean> | null = null;
-	@tracked target: AudioTarget = 'wav';
+	@tracked target: AudioTarget = 'mp3';
 	@tracked busy = false;
 	@tracked progress = 0;
 	@tracked failed = false;
@@ -114,10 +114,13 @@ export default class AudioExtractor extends Component {
 		return AUDIO_TARGETS.findIndex((t) => t.id === this.target);
 	}
 
-	// wav needs no encoder
+	// wav needs no encoder, mp3 brings its own (LAME wasm)
 	get unsupported() {
 		return AUDIO_TARGETS.flatMap((t, index) =>
-			(this.support?.[t.id] ?? t.id === 'wav') ? [] : [index],
+			(this.support?.[t.id] ??
+			(t.id === 'wav' || t.id === 'mp3'))
+				? []
+				: [index],
 		);
 	}
 

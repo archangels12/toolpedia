@@ -120,8 +120,8 @@ export const toolsKo: Record<string, ToolKo> = {
 	},
 	'audio-extractor': {
 		name: '동영상 소리 추출',
-		title: '동영상 소리 추출 - 영상에서 음원만 저장 (M4A·WAV) 무료',
-		description: '동영상에서 오디오만 뽑아 저장합니다',
+		title: '동영상 소리 추출 - MP4를 MP3로 변환, 영상에서 음원만 저장 무료',
+		description: '동영상에서 소리만 뽑아 MP3 등 오디오 파일로 저장합니다',
 		keywords: ['mp4 mp3 변환', '영상 음원 추출'],
 	},
 	'screen-recorder': {

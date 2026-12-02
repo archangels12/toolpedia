@@ -27,7 +27,8 @@ export const HEALTH_MIN = 10080;
 export const CARE_RATE = y2027 ? 0.9994 : 0.9448;
 /** 장기요양보험 = 건강보험료 × (장기요양보험료율 ÷ 7.19%) */
 export const CARE_RATIO = CARE_RATE / 7.19;
-/** 고용보험 실업급여 1.8% (각 0.9%) */
+/** 고용보험 실업급여 1.8% (각 0.9%)
+ * [확인 필요] 2027년 2.0%(각 1.0%) 인상 정부안이 입법예고됨(2026-09). 시행령 공포·시행일이 확정되면 고친다. */
 export const EMPLOYMENT_RATE = 0.009;
 /** 사업주만 내는 고용안정·직업능력개발 (기업 규모별) */
 export const STABILITY_RATES = [

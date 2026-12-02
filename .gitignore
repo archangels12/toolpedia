@@ -68,3 +68,4 @@ CLAUDE.md
 /assets/art/
 .auto-deploy-last
 auto-deploy.log
+.indexnow-state.json

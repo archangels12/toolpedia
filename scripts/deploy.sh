@@ -17,3 +17,9 @@ esac
 
 npm run build:static
 rsync -rlv --delete -e "ssh -p $DEPLOY_PORT" "$@" dist/ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"
+
+# 바뀐 페이지를 검색엔진에 알린다. 실패해도 배포는 끝난 상태다.
+case " $* " in
+	*" --dry-run "* | *" -n "*) ;;
+	*) node scripts/indexnow.mjs || echo "IndexNow 알림 실패 (배포는 완료)" ;;
+esac

@@ -371,15 +371,22 @@ export async function trimVideo(
 	};
 }
 
-export type AudioTarget = 'wav' | 'm4a' | 'ogg' | 'flac';
+export type AudioTarget = 'mp3' | 'wav' | 'm4a' | 'ogg' | 'flac';
 
 export const AUDIO_TARGETS: {
 	id: AudioTarget;
 	label: string;
-	codec: 'pcm-s16' | 'aac' | 'opus' | 'flac';
+	codec: 'mp3' | 'pcm-s16' | 'aac' | 'opus' | 'flac';
 	ext: string;
 	mime: string;
 }[] = [
+	{
+		id: 'mp3',
+		label: 'MP3',
+		codec: 'mp3',
+		ext: 'mp3',
+		mime: 'audio/mpeg',
+	},
 	{
 		id: 'wav',
 		label: 'WAV',
@@ -413,6 +420,8 @@ export const AUDIO_TARGETS: {
 async function audioOutputFormat(id: AudioTarget) {
 	const m = await loadMediabunny();
 	switch (id) {
+		case 'mp3':
+			return new m.Mp3OutputFormat();
 		case 'wav':
 			return new m.WavOutputFormat();
 		case 'm4a':
@@ -430,6 +439,8 @@ export async function audioTargetSupport(
 	const { canEncodeAudio } = await loadMediabunny();
 	const answers = await Promise.all(
 		AUDIO_TARGETS.map((target) =>
+			// MP3는 브라우저에 인코더가 없어 저장할 때 LAME(WebAssembly)을 불러 쓴다 → 항상 가능
+			target.codec === 'mp3' ||
 			target.codec === 'pcm-s16' ||
 			target.codec === sourceCodec
 				? Promise.resolve(true)
@@ -448,13 +459,23 @@ export async function extractAudio(
 ): Promise<ConvertResult> {
 	const m = await loadMediabunny();
 	const spec = AUDIO_TARGETS.find((t) => t.id === target)!;
+	if (target === 'mp3' && !(await m.canEncodeAudio('mp3'))) {
+		// MP3를 고를 때만 인코더(약 1MB)를 내려받는다
+		const { registerMp3Encoder } =
+			await import('@mediabunny/mp3-encoder');
+		registerMp3Encoder();
+	}
 	const format = await audioOutputFormat(target);
 	const output = new m.Output({ format, target: new m.BufferTarget() });
 	const conversion = await m.Conversion.init({
 		input: openInput(m, file),
 		output,
 		video: { discard: true },
-		audio: { codec: spec.codec },
+		// MP3는 지정하지 않으면 320kbps로 커진다. 192kbps면 음악도 충분하고 1시간에 약 86MB
+		audio:
+			target === 'mp3'
+				? { codec: spec.codec, bitrate: 192_000 }
+				: { codec: spec.codec },
 		showWarnings: false,
 	});
 	const blob = await runConversion(
