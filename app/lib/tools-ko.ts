@@ -1,6 +1,9 @@
 // 한국어판(/ko/)에 공개할 도구와 그 한국어 이름·설명.
 // 여기에 있는 도구만 한국어판 메뉴·검색·사이트맵에 나온다.
 // 새 도구를 한국어판에 추가하려면 이 목록에 한 줄을 넣고, 도구 화면 문구를 i18n/ko.ts 에 번역한다.
+import { RATE_YEAR } from './krw/insurance.ts';
+import { MIN_WAGE_YEAR } from './krw/holiday-pay.ts';
+
 export interface ToolKo {
 	name: string;
 	description: string;
@@ -453,7 +456,7 @@ export const toolsKo: Record<string, ToolKo> = {
 	'salary-calc': {
 		name: '연봉 실수령액 계산기',
 		description:
-			'연봉에서 4대보험·소득세를 뺀 월 실수령액을 2026년 기준으로 계산합니다',
+			`연봉에서 4대보험·소득세를 뺀 월 실수령액을 ${RATE_YEAR}년 기준으로 계산합니다`,
 		keywords: [
 			'연봉 실수령액',
 			'월급 실수령액',
@@ -500,7 +503,7 @@ export const toolsKo: Record<string, ToolKo> = {
 	'insurance-calc': {
 		name: '4대보험 계산기',
 		description:
-			'2026년 요율로 국민연금·건강보험·장기요양·고용보험료를 계산합니다',
+			`${RATE_YEAR}년 요율로 국민연금·건강보험·장기요양·고용보험료를 계산합니다`,
 		keywords: [
 			'4대보험 계산',
 			'국민연금 계산',
@@ -605,7 +608,7 @@ export const toolsKo: Record<string, ToolKo> = {
 	'holiday-pay-calc': {
 		name: '주휴수당 계산기',
 		description:
-			'시급과 주 근무시간으로 주휴수당·주급·월급 환산액을 2026년 최저임금 기준으로 계산합니다',
+			`시급과 주 근무시간으로 주휴수당·주급·월급 환산액을 ${MIN_WAGE_YEAR}년 최저임금 기준으로 계산합니다`,
 		keywords: [
 			'주휴수당 계산',
 			'알바 주휴수당',

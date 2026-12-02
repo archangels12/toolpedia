@@ -4,7 +4,7 @@ import { fromTotal } from '../../app/lib/krw/vat.ts';
 import { loanSchedule } from '../../app/lib/krw/loan.ts';
 import { severancePay } from '../../app/lib/krw/severance.ts';
 import { brokerageFee, leaseBase } from '../../app/lib/krw/brokerage.ts';
-import { insurance } from '../../app/lib/krw/insurance.ts';
+import { insurance, RATE_YEAR } from '../../app/lib/krw/insurance.ts';
 import { wageTax } from '../../app/lib/krw/wage-tax.ts';
 import { salary } from '../../app/lib/krw/salary.ts';
 import { savings } from '../../app/lib/krw/savings.ts';
@@ -56,13 +56,15 @@ check(
 );
 // 4대사회보험 정보연계센터 모의계산 공식 예시 (보수월액 200만 원)
 check('건강보험: 보수 200만 원 (공식 예시)', insurance(2000000).health, 71900);
-check('장기요양: 보수 200만 원 (공식 예시)', insurance(2000000).care, 9440);
+// 2027년 값은 공식 예시가 나오기 전이라 손으로 계산: 71,900 × 0.9994 ÷ 7.19 = 9,994 → 10원 미만 버림
+check(`장기요양: 보수 200만 원 (${RATE_YEAR}년)`, insurance(2000000).care, RATE_YEAR === 2027 ? 9990 : 9440);
+check(`국민연금: 보수 200만 원 (${RATE_YEAR}년)`, insurance(2000000).pension, RATE_YEAR === 2027 ? 100000 : 95000);
 // 홈택스 근로소득 간이세액표 안내 예시
 check('소득세: 월 350만 원·4인·자녀 2명 (국세청 예시)', wageTax(3500000, 4, 2), 3510);
 check(
 	'연봉 실수령: 5천만 원·식대 20만 원·1인',
 	salary({ annual: 50000000, taxFreeMonthly: 200000, family: 1, children: 0 }).net,
-	3571586,
+	RATE_YEAR === 2027 ? 3560576 : 3571586,
 );
 
 // 손으로 계산한 값: 1,000만 원 × 3% = 30만 원, 소득세 42,000 + 지방소득세 4,200

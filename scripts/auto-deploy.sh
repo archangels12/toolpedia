@@ -10,7 +10,8 @@ state=.auto-deploy-last
 today=$(TZ=Asia/Seoul date +%F)
 last=$(cat "$state" 2>/dev/null || echo 0000-00-00)
 
-due=$(grep -o "published: '[0-9-]*'" app/lib/guides.ts | grep -o '[0-9-]\{10\}' |
+# 가이드 공개일과 요율 전환일(lib/krw 의 >= 'YYYY-MM-DD')에 배포해, 미리 만든 HTML의 연도·요율 문구를 새로 굽는다
+due=$(grep -ohE "(published: |>= )'[0-9]{4}-[0-9]{2}-[0-9]{2}'" app/lib/guides.ts app/lib/krw/*.ts | grep -oE '[0-9-]{10}' |
 	awk -v a="$last" -v b="$today" '$0 > a && $0 <= b' | sort -u)
 
 echo "[$(date '+%F %T')] 마지막 배포 $last, 오늘 $today, 공개 대상: ${due:-없음}"

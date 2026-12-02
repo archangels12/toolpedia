@@ -15,6 +15,10 @@ import {
 import KrwRelated from 'delphitools-v2/components/tools/krw/related';
 import './krw/krw.css';
 
+// 최저임금으로 주 40시간 일할 때: 주휴 8시간분, 월 209시간분
+const minWeekHoliday = comma(MIN_WAGE * 8);
+const minMonthly = comma(MIN_WAGE * 209);
+
 export default class HolidayPayCalc extends Component {
 	@tracked hourly = MIN_WAGE;
 	@tracked hours = 20;
@@ -108,9 +112,9 @@ export default class HolidayPayCalc extends Component {
 							{{comma MIN_WAGE}}원으로
 							주 40시간 일하면
 							주휴수당은 8시간분인
-							82,560원이고, 월급으로는
+							{{minWeekHoliday}}원이고, 월급으로는
 							209시간분인
-							2,156,880원입니다.
+							{{minMonthly}}원입니다.
 						</p>
 
 						<h3>자주 묻는 질문</h3>

@@ -10,9 +10,15 @@ import KrwResult, {
 } from 'delphitools-v2/components/tools/krw/result';
 import { comma, won } from 'delphitools-v2/lib/krw/money';
 import {
+	CARE_RATE,
+	CARE_RATIO,
+	HEALTH_MAX,
+	HEALTH_MIN,
 	insurance,
 	PENSION_MAX,
 	PENSION_MIN,
+	PENSION_RATE,
+	RATE_YEAR,
 	RATES_AS_OF,
 	STABILITY_RATES,
 } from 'delphitools-v2/lib/krw/insurance';
@@ -20,6 +26,14 @@ import KrwRelated from 'delphitools-v2/components/tools/krw/related';
 import './krw/krw.css';
 
 const sizeNames = STABILITY_RATES.map((size) => size.label);
+
+// 요율은 lib/krw/insurance.ts 값에서 만든다 (해가 바뀌면 그쪽만 고친다)
+const pct = (n: number) => `${Number(n.toFixed(4))}%`;
+const pensionShare = pct(PENSION_RATE * 100);
+const pensionTotal = pct(PENSION_RATE * 200);
+const careRate = pct(CARE_RATE);
+const careShare = `${(CARE_RATIO * 100).toFixed(2)}%`;
+const careFormula = `건강보험료 × ${careRate} ÷ 7.19%`;
 
 export default class InsuranceCalc extends Component {
 	@tracked pay = 3000000;
@@ -50,7 +64,7 @@ export default class InsuranceCalc extends Component {
 					: undefined,
 			},
 			{
-				label: '국민연금 (4.75%)',
+				label: `국민연금 (${pensionShare})`,
 				value: won(r.pension),
 				note:
 					r.pensionBase === this.base
@@ -61,7 +75,7 @@ export default class InsuranceCalc extends Component {
 			{
 				label: '장기요양보험',
 				value: won(r.care),
-				note: '건강보험료 × 0.9448% ÷ 7.19%',
+				note: careFormula,
 			},
 			{ label: '고용보험 (0.9%)', value: won(r.employment) },
 			{
@@ -136,9 +150,9 @@ export default class InsuranceCalc extends Component {
 								<tbody>
 									<tr><td
 										>국민연금</td><td
-										>9.5%</td><td
-										>4.75%</td><td
-										>4.75%</td></tr>
+										>{{pensionTotal}}</td><td
+										>{{pensionShare}}</td><td
+										>{{pensionShare}}</td></tr>
 									<tr><td
 										>건강보험</td><td
 										>7.19%</td><td
@@ -147,7 +161,7 @@ export default class InsuranceCalc extends Component {
 									<tr><td
 										>장기요양보험</td><td
 										>건강보험료의
-											13.14%</td><td
+											{{careShare}}</td><td
 										>절반</td><td
 										>절반</td></tr>
 									<tr><td
@@ -190,16 +204,14 @@ export default class InsuranceCalc extends Component {
 							</li>
 							<li>
 								장기요양보험료는
-								건강보험료 ×
-								(0.9448% ÷
-								7.19%)로
+								{{careFormula}}로
 								계산합니다.
 								건강보험료
 								근로자 부담은 월
 								최고
-								4,591,740원,
+								{{comma HEALTH_MAX}}원,
 								최저
-								10,080원입니다.
+								{{comma HEALTH_MIN}}원입니다.
 							</li>
 							<li>
 								각 보험료의 10원
@@ -230,12 +242,10 @@ export default class InsuranceCalc extends Component {
 								비과세가 없다면
 								0으로 바꾸세요.
 								② 요율 기준
-								시점: 2025년
-								요율(국민연금
-								9%, 건강보험
-								7.09%)이나 이전
+								시점: 지난해
+								요율이나 이전
 								국민연금
-								상한(637만 원)을
+								상·하한액을
 								그대로 쓰는
 								계산기가
 								있습니다. ③ 끝수
@@ -247,9 +257,9 @@ export default class InsuranceCalc extends Component {
 								차이가 납니다.
 								이 계산기는
 								4대사회보험
-								정보연계센터의
-								2026년 공식
-								모의계산 기준을
+								정보연계센터
+								공식 모의계산의
+								계산 방식을
 								따릅니다.
 							</p>
 						</details>
@@ -312,7 +322,7 @@ export default class InsuranceCalc extends Component {
 							근거: 4대사회보험
 							정보연계센터 보험료
 							모의계산(4insure.or.kr),
-							보건복지부 2026년
+							보건복지부 {{RATE_YEAR}}년
 							건강보험료율·장기요양보험료율
 							발표, 국민연금공단
 							연금보험료 안내.

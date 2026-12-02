@@ -412,7 +412,7 @@ export default class CronBuilder extends Component {
 						>{{this.description}}</p>
 						<CanonValueLine
 							class="cron-canonical"
-							@label="Canonical"
+							@label="Canonical form"
 							@value={{this.canonical}}
 							@layout="above"
 						/>

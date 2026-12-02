@@ -19,6 +19,24 @@ function lookup(text: string): string | undefined {
 	return undefined;
 }
 
+// aria-label 은 "이름, 값"으로 이어 붙인 속성은 통째로는 사전에 없다.
+// 구분자(, — ·)로 나눈 조각마다 앞쪽 낱말 묶음이 사전에 있으면 그 부분만 바꾼다. 예: "Metres, 1000 m" → "미터, 1000 m"
+function lookupParts(text: string): string | undefined {
+	let changed = false;
+	const out = text.split(/(, | — | · )/).map((part, i) => {
+		if (i % 2) return part;
+		const words = part.split(' ');
+		for (let n = words.length; n > 0; n--) {
+			const ko = lookup(words.slice(0, n).join(' '));
+			if (!ko) continue;
+			changed = true;
+			return [ko, ...words.slice(n)].join(' ');
+		}
+		return part;
+	});
+	return changed ? out.join('') : undefined;
+}
+
 // 페이지가 번역한 글자를 계속 영어로 되돌리면 무한 반복이 된다.
 // 같은 자리를 너무 많이 바꾸면 그 자리는 영어로 둔다.
 const MAX_REWRITES = 30;
@@ -44,7 +62,10 @@ function translateAttrs(el: Element) {
 	for (const name of ATTRS) {
 		const value = el.getAttribute(name);
 		if (!value) continue;
-		const ko = lookup(value);
+		// 조각 번역은 aria-label만 (title 에는 사용자 파일 이름이 들어갈 수 있다)
+		const ko =
+			lookup(value) ??
+			(name === 'aria-label' ? lookupParts(value) : undefined);
 		if (ko && ko !== value && !tooMany(el))
 			el.setAttribute(name, ko);
 	}
