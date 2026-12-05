@@ -399,6 +399,26 @@ for (const route of routes) {
 	console.log(`  sitemap.xml written (${routes.length} urls)`);
 }
 
+// 새 글 알림용 RSS (네이버 서치어드바이저 '요청 → RSS 제출'에 넣는다)
+// 날짜를 아는 가이드 글만 담는다. 발행일이 지난 글만 guides 에 들어 있다.
+{
+	const xml = (s) => esc(s).replace(/>/g, '&gt;');
+	const rfc822 = (day) =>
+		new Date(`${day}T07:00:00+09:00`).toUTCString();
+	const items = [...guides]
+		.sort((a, b) => b.published.localeCompare(a.published))
+		.map(
+			(g) =>
+				`  <item><title>${xml(g.title)}</title><link>${ORIGIN}/guides/${g.slug}</link><guid>${ORIGIN}/guides/${g.slug}</guid><description>${xml(g.description)}</description><pubDate>${rfc822(g.published)}</pubDate></item>`,
+		)
+		.join('\n');
+	writeFileSync(
+		join(dist, 'rss.xml'),
+		`<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n<channel>\n  <title>${SITE} 가이드</title>\n  <link>${ORIGIN}/guides</link>\n  <description>사진·파일·글자수·계산 문제를 해결하는 방법을 정리한 툴피디아 가이드</description>\n  <language>ko</language>\n${items}\n</channel>\n</rss>\n`,
+	);
+	console.log(`  rss.xml written (${guides.length} items)`);
+}
+
 await browser?.close();
 server.close();
 console.log(`wrote ${written} routes with per-route head tags and og.png`);

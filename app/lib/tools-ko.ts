@@ -455,6 +455,7 @@ export const toolsKo: Record<string, ToolKo> = {
 	// 기타
 	decoder: {
 		name: '암호 해독기',
+		title: '암호 해독기 - 카이사르·모스 부호·Base64 자동 해독 무료',
 		description:
 			'고전 암호를 풀거나 어떤 암호인지 자동으로 찾아냅니다',
 	},
@@ -780,6 +781,7 @@ export const toolsKo: Record<string, ToolKo> = {
 	},
 	'time-calc': {
 		name: '시간 계산기',
+		title: '시간 계산기 - 시간 더하기·빼기, 세계 시차·타임스탬프 변환',
 		description: '시간을 더하고 빼고 차이를 계산합니다',
 	},
 };

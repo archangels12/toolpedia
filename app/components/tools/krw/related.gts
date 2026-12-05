@@ -83,11 +83,38 @@ const GUIDES: Record<string, { href: string; label: string }[]> = {
 			href: '/guide/tax/jeonse-loan-deduction/',
 			label: '전세대출 연말정산 공제',
 		},
+		{
+			href: '/guide/housing/lease-renewal/',
+			label: '계약갱신요구권과 전월세 전환율 상한',
+		},
+		{ href: '/calc/small-tenant/', label: '최우선변제금 계산기' },
+		{
+			href: '/guide/housing/jeonse-guarantee/',
+			label: '전세보증금 반환보증 가입 조건과 보증료',
+		},
 	],
 	'savings-calc': [
 		{
 			href: '/calc/deposit/',
 			label: '적금 이자가 예금의 절반인 이유',
+		},
+		{
+			href: '/guide/savings/deposit-protection/',
+			label: '예금자보호 한도 1억 원',
+		},
+		{
+			href: '/guide/savings/dormant-deposit/',
+			label: '휴면예금 조회와 찾는 방법',
+		},
+	],
+	'severance-calc': [
+		{
+			href: '/calc/unemployment-benefit/',
+			label: '실업급여 계산기 (하루 금액·받는 기간)',
+		},
+		{
+			href: '/guide/work/unemployment-benefit/',
+			label: '실업급여 조건과 신청 방법',
 		},
 	],
 };
