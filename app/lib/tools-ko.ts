@@ -334,6 +334,7 @@ export const toolsKo: Record<string, ToolKo> = {
 	},
 	'frame-extractor': {
 		name: '동영상 캡처 추출',
+		title: '동영상 캡처 추출 - 영상 장면을 원본 화질 사진으로 저장',
 		description:
 			'동영상에서 장면을 이미지로 뽑고 한 장에 모아 봅니다',
 		keywords: ['영상 캡처', '썸네일 추출'],
@@ -386,6 +387,7 @@ export const toolsKo: Record<string, ToolKo> = {
 	},
 	'paper-sizes': {
 		name: '종이 규격 크기',
+		title: '종이 규격 크기 - A4·A3·B5 사이즈 mm·인치·픽셀 표',
 		description: 'A4·B5 등 종이 규격 크기를 한눈에 봅니다',
 		keywords: ['a4 크기', '용지 크기'],
 	},
