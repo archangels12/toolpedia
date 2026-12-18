@@ -5,10 +5,12 @@ import { service } from '@ember/service';
 import type RouterService from '@ember/routing/router-service';
 import type ThemeService from 'delphitools-v2/services/theme';
 import type FlowService from 'delphitools-v2/services/flow';
+import type FavoritesService from 'delphitools-v2/services/favorites';
 import { htmlSafe } from '@ember/template';
 import type { SafeString } from '@ember/template';
 import { LinkTo } from '@ember/routing';
 import { modifier } from 'ember-modifier';
+import { or } from 'ember-truth-helpers';
 import CanonButton from 'delphicanon/components/canon-button';
 import CanonGrid from 'delphicanon/components/canon-grid';
 import CanonJumpHeading from 'delphicanon/components/canon-jump-heading';
@@ -68,6 +70,7 @@ export default class Omnibox extends Component<OmniboxSignature> {
 	@service declare router: RouterService;
 	@service declare theme: ThemeService;
 	@service declare flow: FlowService;
+	@service declare favorites: FavoritesService;
 
 	#picker: HTMLInputElement | null = null;
 
@@ -490,6 +493,51 @@ export default class Omnibox extends Component<OmniboxSignature> {
 			class="dt-omni-catalogue
 				{{if this.isFiltering 'is-dimmed'}}"
 		>
+			{{! 내 도구: 즐겨찾기·최근 사용이 있는 재방문자에게만 보인다 }}
+			{{#if
+				(or
+					this.favorites.tools.length
+					this.favorites.recent.length
+				)
+			}}
+				<section class="dt-section tp-mine">
+					<CanonJumpHeading @text="★ 내 도구" />
+					{{#if this.favorites.tools.length}}
+						<ToolGrid
+							@tools={{this.favorites.tools}}
+						/>
+					{{else}}
+						<p class="tp-mine-hint">도구를
+							열고 '☆ 즐겨찾기'를
+							누르면 자주 쓰는 도구를
+							여기에 모아 둘 수
+							있어요.</p>
+					{{/if}}
+					{{#if this.favorites.recent.length}}
+						<div class="tp-recent">
+							<span
+								class="tp-recent-label"
+							>최근 사용</span>
+							{{#each
+								this.favorites.recent
+								as |tool|
+							}}
+								<LinkTo
+									@route="tools.tool"
+									@model={{tool.id}}
+									class="tp-recent-chip"
+								>
+									<Icon
+										@name={{tool.icon}}
+									/>
+									{{tool.name}}
+								</LinkTo>
+							{{/each}}
+						</div>
+					{{/if}}
+				</section>
+			{{/if}}
+
 			{{#if suites.length}}
 				<section class="dt-section">
 					<CanonJumpHeading

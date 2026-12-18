@@ -345,3 +345,101 @@
 .dt-omni-catalogue.is-dimmed {
 	opacity: 0.45;
 }
+
+/* 내 도구 (즐겨찾기·최근 사용) */
+.tp-mine-hint {
+	margin: 0;
+	padding: 14px 16px;
+	border: var(--canon-hairline) dashed var(--canon-border);
+	color: var(--canon-muted-foreground);
+	font-size: var(--canon-text-footnote);
+	line-height: 1.5;
+}
+
+.tp-recent {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.tp-recent-label {
+	color: var(--canon-muted-foreground);
+	font-size: var(--canon-text-footnote);
+}
+
+.tp-recent-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-block-size: 32px;
+	padding: 0 12px;
+	border: var(--canon-hairline) solid var(--canon-border);
+	border-radius: 999px;
+	background: var(--canon-card);
+	color: var(--canon-foreground);
+	font-size: var(--canon-text-footnote);
+	text-decoration: none;
+}
+
+.tp-recent-chip svg {
+	inline-size: 16px;
+	block-size: 16px;
+	color: var(--canon-primary);
+}
+
+@media (hover: hover) {
+	.tp-recent-chip:hover {
+		background: var(--canon-accent-bg);
+	}
+}
+
+/* 휴대폰: 한 줄에 하나씩, 아이콘 옆에 이름을 크게 */
+@media (width < 640px) {
+	.tp-mine .canon-grid {
+		grid-template-columns: 1fr !important;
+	}
+
+	.tp-mine .dt-cell {
+		display: grid;
+		grid-column: auto !important;
+		grid-template-columns: 28px 1fr;
+		column-gap: 14px;
+		align-items: center;
+		padding: 14px 16px;
+	}
+
+	.tp-mine .dt-cell-icon {
+		grid-row: span 2;
+		margin: 0;
+	}
+
+	.tp-mine .dt-cell-name {
+		font-size: 17px;
+	}
+
+	.tp-mine .dt-cell-desc {
+		margin-top: 2px;
+		font-size: 14px;
+	}
+
+	.tp-mine-hint {
+		font-size: 15px;
+	}
+
+	.tp-recent {
+		gap: 10px;
+	}
+
+	.tp-recent-label {
+		flex-basis: 100%;
+		font-size: 14px;
+	}
+
+	.tp-recent-chip {
+		min-block-size: 44px;
+		padding: 0 16px;
+		font-size: 15px;
+	}
+}

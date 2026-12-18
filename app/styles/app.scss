@@ -2954,4 +2954,36 @@ body {
 		flex: 1;
 		min-height: 0;
 	}
+
+	.dt-main > .dt-tool-fav {
+		display: inline-flex;
+		align-self: flex-start;
+		align-items: center;
+		gap: 6px;
+		min-height: 40px;
+		margin: 0 16px 12px;
+		padding: 0 14px;
+		border: var(--canon-hairline) solid var(--canon-border);
+		border-radius: 999px;
+		background: var(--canon-card);
+		color: var(--canon-foreground);
+		font: inherit;
+		font-size: 15px;
+
+		svg {
+			width: 18px;
+			height: 18px;
+		}
+	}
+}
+
+.dt-tool-fav {
+	display: none;
+}
+
+// 즐겨찾기 버튼: 저장된 도구는 별을 채운다
+.dt-bar-fav.is-on svg,
+.dt-tool-fav.is-on svg {
+	color: #f5a524;
+	fill: #f5a524;
 }

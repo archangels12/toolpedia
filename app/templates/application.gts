@@ -4,6 +4,7 @@ import type RouterService from '@ember/routing/router-service';
 import type FlowService from 'delphitools-v2/services/flow';
 import type SidebarService from 'delphitools-v2/services/sidebar';
 import type ThemeService from 'delphitools-v2/services/theme';
+import type FavoritesService from 'delphitools-v2/services/favorites';
 import { pageTitle } from 'ember-page-title';
 import { t } from 'delphitools-v2/lib/i18n';
 import CanonButton from 'delphicanon/components/canon-button';
@@ -38,6 +39,7 @@ export default class ApplicationTemplate extends Component {
 	@service declare flow: FlowService;
 	@service declare sidebar: SidebarService;
 	@service declare theme: ThemeService;
+	@service declare favorites: FavoritesService;
 
 	get isBare() {
 		// 이미지·PDF 편집기(editor, errata)는 다른 도구처럼 사이드바 옆에 보인다. 전체 화면은 상단 버튼으로
@@ -88,6 +90,14 @@ export default class ApplicationTemplate extends Component {
 			}
 		);
 	}
+
+	get isFavorite() {
+		return !!this.toolId && this.favorites.has(this.toolId);
+	}
+
+	toggleFavorite = () => {
+		if (this.toolId) this.favorites.toggle(this.toolId);
+	};
 
 	get isEditor() {
 		return ['editor', 'errata'].includes(
@@ -171,6 +181,31 @@ export default class ApplicationTemplate extends Component {
 									name="maximize"
 								}}
 								@onClick={{this.editorFullscreen}}
+							/>
+						{{/if}}
+						{{#if this.toolId}}
+							<CanonButton
+								class="dt-bar-pref dt-bar-fav
+									{{if
+										this.isFavorite
+										'is-on'
+									}}"
+								@kind="cell"
+								@text={{if
+									this.isFavorite
+									"즐겨찾기됨"
+									"즐겨찾기"
+								}}
+								@icon={{component
+									IconSvg
+									name="star"
+								}}
+								aria-pressed={{if
+									this.isFavorite
+									"true"
+									"false"
+								}}
+								@onClick={{this.toggleFavorite}}
 							/>
 						{{/if}}
 						<CanonButton

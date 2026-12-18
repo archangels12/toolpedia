@@ -16,6 +16,7 @@ import { matchesQuery } from 'delphitools-v2/lib/tool-search';
 import { COMMIT_SHA, PRIDE } from 'delphitools-v2/lib/build-flags';
 import { isHalloween } from 'delphitools-v2/lib/hero-art';
 import type SidebarService from 'delphitools-v2/services/sidebar';
+import type FavoritesService from 'delphitools-v2/services/favorites';
 import type MagazineService from 'delphitools-v2/services/magazine';
 import { isPlainClick } from 'delphitools-v2/services/magazine';
 import { t } from 'delphitools-v2/lib/i18n';
@@ -145,6 +146,7 @@ class NavRow extends Component<NavRowSignature> {
 export default class AppSidebar extends Component {
 	@service declare router: RouterService;
 	@service declare sidebar: SidebarService;
+	@service declare favorites: FavoritesService;
 
 	@tracked toolSearch = '';
 	@tracked docsSearch = '';
@@ -216,6 +218,11 @@ export default class AppSidebar extends Component {
 		)
 			scroller.scrollTop = top - scroller.clientHeight / 3;
 	});
+
+	// 검색 중에는 아래 목록이 이미 걸러 주므로 숨긴다
+	get favoriteTools(): Tool[] {
+		return this.query ? [] : this.favorites.tools.slice(0, 8);
+	}
 
 	get featured(): Tool[] {
 		return featuredTools.filter((t) => matchesQuery(t, this.query));
@@ -414,6 +421,24 @@ export default class AppSidebar extends Component {
 							class="dt-nav-empty"
 							aria-live="polite"
 						>{{t "No tools found"}}</output>
+					{{/if}}
+
+					{{#if this.favoriteTools.length}}
+						<CanonHeading
+							class="dt-nav-favorites"
+							@text="★ 즐겨찾기"
+						/>
+						{{#each
+							this.favoriteTools
+							as |tool|
+						}}
+							<NavRow
+								@name={{tool.name}}
+								@icon={{tool.icon}}
+								@href={{tool.href}}
+								@description={{tool.description}}
+							/>
+						{{/each}}
 					{{/if}}
 
 					{{#if this.featured.length}}
